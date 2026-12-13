@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "ShiftSafe-eBH and ShiftSafe-e-GAI: Finite-Sample Prevalence-Shift Robust Batch and Online FDR Control in Lean 4"
+  description: >-
+    Self-contained Lean 4 (v4.36.0) formalization of 10 comparator-checked theorems on exact
+    finite-sample False Discovery Rate (FDR) and marginal FDR (mFDR) control under unknown
+    prevalence shift and arbitrary dependence, for both multi-site batch screening (ShiftSafe-eBH)
+    and online adaptive testing at arbitrary stopping times (ShiftSafe-e-GAI). Certifies the
+    pointwise FDP envelope, exact multi-site finite-sample FDR control and maximal self-consistent
+    optimality, sharp uncompensated inflation FDR = alpha * rho > alpha for every m >= 1,
+    exact finite-sample unconditional FDR <= alpha for arbitrarily correlated high-probability
+    shift upper confidence bounds U_hat with miscoverage <= delta <= alpha (closing the asymptotic
+    gap for estimated prevalence shifts), strict dominance of heterogeneous per-site compensation
+    over uniform worst-case scaling, anytime online FDR and wealth-regenerating mFDR control
+    under time-varying shifts and arbitrary stopping times, strict zero alpha-death and exact
+    +alpha regeneration, and end-to-end structural soundness on explicit finite adaptive
+    branching-tree filtrations without external martingale axioms.
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["math.ST", "stat.ME", "cs.LG"]
+  msc2020: ["62J15", "62L10", "62G10", "60G42"]
+
+sources:
+  - title: "False discovery rate control with e-values"
+    authors: ["Ruodu Wang", "Aaditya Ramdas"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://arxiv.org/abs/2009.02824"
+  - title: "e-GAI: e-value-based Generalized alpha-Investing for Online False Discovery Rate Control"
+    authors: ["Haojie Ren", "et al."]
+    type: "preprint"
+    relationship: "background"
+    identifier: "https://arxiv.org/abs/2506.01452"
+  - title: "Conformal Selection under Prevalence Shift: FDR Bounds and Finite Calibration"
+    authors: ["Seungjin Choi"]
+    type: "preprint"
+    relationship: "background"
+    identifier: "https://arxiv.org/abs/2606.22336"
+  - title: "ShiftSafe-eBH and ShiftSafe-e-GAI: Finite-Sample Prevalence-Shift Robust Batch and Online FDR Control in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)"
+    authors: ["Romain Kocupyr"]
+    type: "paper"
+    relationship: "formalizes"
+    identifier: "https://github.com/RoaminS/shiftsafe-fdr-lean4/blob/main/paper/PAPER_NOTE.pdf"
+    license: "Apache-2.0"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity + formal-ag-forge + lean-colab-mcp"
+      models:
+        - "Gemini"
+  tool_setup: >-
+    Problem formulation, Lean 4 v4.36.0 / Mathlib fc4f59e5 proof construction, exact rational
+    Python verification and adversarial mutation testing, synthetic benchmark execution, and
+    comparator validation directed by Romain Kocupyr using Antigravity (Gemini).
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies 10 comparator declarations in Lean 4 v4.36.0 (Challenge.lean / Solution.lean):
+    ShiftSafeFDR.pointwise_fdp_bound, ShiftSafeFDR.shiftsafe_ebh_fdr_control,
+    ShiftSafeFDR.ebh_existence_and_optimality, ShiftSafeFDR.prevalence_shift_inflation_sharpness,
+    ShiftSafeFDR.adaptive_shift_estimator_finite_fdr, ShiftSafeFDR.heterogeneous_dominates_uniform,
+    ShiftSafeFDR.online_shiftsafe_egai_fdr, ShiftSafeFDR.online_shiftsafe_egai_mfdr,
+    ShiftSafeFDR.online_zero_alpha_death, and ShiftSafeFDR.tree_filtration_tower_validity.
+    All Lean theorems prove exact finite-sample properties on finite probability spaces and
+    finite adaptive branching trees (OnlineTree K). Companion Python scripts in deliverable/
+    are independent exact-rational verification and synthetic simulation tools not formalized in
+    Lean. No clinical deployment or medical validation is claimed. Zero sorry_count, zero
+    compiler warnings, and empty axioms refer specifically to the checked proof modules
+    (Solution.lean, ShiftSafeFDR.lean, ShiftSafeFDR/Defs.lean, ShiftSafeFDR/Batch.lean,
+    ShiftSafeFDR/Online.lean); Challenge.lean intentionally contains 10 deliberate sorry
+    placeholders as the Palomar audit surface.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []

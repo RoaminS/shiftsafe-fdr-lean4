@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ShiftSafeFDR.pointwise_fdp_bound",
+    "ShiftSafeFDR.shiftsafe_ebh_fdr_control",
+    "ShiftSafeFDR.ebh_existence_and_optimality",
+    "ShiftSafeFDR.prevalence_shift_inflation_sharpness",
+    "ShiftSafeFDR.adaptive_shift_estimator_finite_fdr",
+    "ShiftSafeFDR.heterogeneous_dominates_uniform",
+    "ShiftSafeFDR.online_shiftsafe_egai_fdr",
+    "ShiftSafeFDR.online_shiftsafe_egai_mfdr",
+    "ShiftSafeFDR.online_zero_alpha_death",
+    "ShiftSafeFDR.tree_filtration_tower_validity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

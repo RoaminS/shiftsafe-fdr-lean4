@@ -1,0 +1,42 @@
+{
+  "seed": 20261213,
+  "target_alpha": 0.1,
+  "benchmark_A_multi_hospital_heterogeneous_shift": {
+    "n_trials": 5000,
+    "m_candidates": 20,
+    "site_rho_range": [
+      0.4,
+      2.5
+    ],
+    "naive_ebh_fdr": 0.04615,
+    "uniform_worst_case_fdr": 0.0,
+    "uniform_worst_case_power_pct": 0.63,
+    "heterogeneous_shiftsafe_fdr": 0.02864,
+    "heterogeneous_shiftsafe_power_pct": 95.02,
+    "power_gain_pct_pts": 94.39
+  },
+  "benchmark_B_adaptive_unknown_prevalence_theorem5": {
+    "n_trials": 3000,
+    "rho_true": 2.0,
+    "delta_budget": 0.02,
+    "n_unlabeled_cal": 120,
+    "empirical_miscoverage_rate": 0.00033,
+    "naive_plugin_fdr": 0.00097,
+    "adaptive_shiftsafe_fdr": 0.0,
+    "adaptive_shiftsafe_power_pct": 56.47
+  },
+  "benchmark_C_online_shiftsafe_egai_stopping_time": {
+    "n_streams": 3000,
+    "horizon_T": 150,
+    "rho_t_range": [
+      0.7,
+      1.8
+    ],
+    "egai_fdr_anytime_fdr": 0.0,
+    "egai_fdr_power_pct": 85.4,
+    "egai_fdr_min_wealth": 4.556e-05,
+    "egai_mfdr_anytime_mfdr": 0.02644,
+    "egai_mfdr_power_pct": 81.39,
+    "egai_mfdr_min_wealth": 1e-08
+  }
+}

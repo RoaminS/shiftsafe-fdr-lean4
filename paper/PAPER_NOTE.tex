@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+\sloppy
+
+\title{\textbf{ShiftSafe-eBH and ShiftSafe-e-GAI: Finite-Sample Prevalence-Shift Robust Batch and Online FDR Control in Lean 4}}
+\author{Romain Kocupyr\\
+\texttt{rkocupyr@gmail.com}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \texttt{ShiftSafeFDR}, a self-contained Lean~4.36.0 formalization (10 comparator-checked theorem declarations, Mathlib commit \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) of exact finite-sample False Discovery Rate (FDR) and marginal FDR (mFDR) control under unknown prevalence shift and arbitrary dependence, for both batch multi-site screening (\texttt{ShiftSafe-eBH}) and online adaptive testing at arbitrary stopping times (\texttt{ShiftSafe-e-GAI}). Closing the non-asymptotic gap of conformal selection under prevalence shift (\texttt{arXiv:2606.22336}) and extending generalized alpha-investing with e-values (\texttt{arXiv:2506.01452}), we formalize: (1) a deterministic pointwise FDP envelope and exact finite-sample FDR control for heterogeneous multi-site weighted \texttt{ShiftSafe-eBH} under arbitrary dependence (\texttt{Theorems 1--3}); (2) exact non-asymptotic sharpness proving that uncompensated e-BH suffers exact inflation $\mathrm{FDR} = \alpha\rho > \alpha$ for every $m \ge 1$ under upward prevalence shift $\rho > 1$ (\texttt{Theorem 4}); (3) exact finite-sample unconditional $\mathrm{FDR} \le \alpha$ when an unknown shift $\rho_{\mathrm{true}}$ is estimated by any arbitrarily correlated high-probability upper confidence bound $\hat{U}(\omega)$ with miscoverage $\le \delta < \alpha$ (\texttt{Theorem 5}); (4) strict power dominance of heterogeneous multi-site shift compensation over uniform worst-case scaling (\texttt{Theorem 6}); (5) online anytime FDR and wealth-regenerating mFDR control under time-varying shifts $\rho_t$ and arbitrary stopping times $\tau$ (\texttt{Theorems 7--8}); (6) strict zero $\alpha$-death and exact $+\alpha$ wealth regeneration for fractional investing (\texttt{Theorem 9}); and (7) end-to-end structural soundness on explicit finite adaptive branching-tree filtrations without external martingale hypotheses (\texttt{Theorem 10}). All claims are mathematical theorems on finite probability spaces and branching trees accompanied by reproducible synthetic benchmarks; no clinical validation is claimed.
+\end{abstract}
+
+\section{Toolchain and Formal Architecture}
+
+The formalization is pinned to \texttt{leanprover/lean4:v4.36.0} and Mathlib \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. Pure definitions reside in \texttt{ShiftSafeFDR/Defs.lean} (mirrored verbatim in \texttt{Challenge.lean}, 305 lines, 17,261 bytes), with complete zero-\texttt{sorry}, zero-warning proofs split across \texttt{ShiftSafeFDR/Batch.lean} (\texttt{Theorems 1--6}) and \texttt{ShiftSafeFDR/Online.lean} (\texttt{Theorems 7--10}). Equivalence between \texttt{Challenge.lean} and \texttt{Solution.lean} is checked via \texttt{lake comparator {-}{-}config comparator.json}, using exclusively the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}rlll@{}}
+\toprule
+\# & Lean Declaration (\texttt{ShiftSafeFDR.*}) & Module & Scope \\
+\midrule
+1 & \texttt{pointwise\_fdp\_bound} & \texttt{Batch.lean} & Pointwise $\mathrm{fdp} \le (\alpha/m)\sum w_j H_j E_j/\rho_j$ \\
+2 & \texttt{shiftsafe\_ebh\_fdr\_control} & \texttt{Batch.lean} & Exact finite-sample multi-site $\mathrm{FDR} \le \alpha$ \\
+3 & \texttt{ebh\_existence\_and\_optimality} & \texttt{Batch.lean} & Existence of maximal self-consistent \texttt{ShiftSafe-eBH} \\
+4 & \texttt{prevalence\_shift\_inflation\_sharpness} & \texttt{Batch.lean} & Sharp naive inflation $\mathrm{FDR} = \alpha\rho > \alpha$ for all $m \ge 1$ \\
+5 & \texttt{adaptive\_shift\_estimator\_finite\_fdr} & \texttt{Batch.lean} & Finite-sample $\mathrm{FDR} \le \alpha$ with correlated UCB $\hat{U}$ \\
+6 & \texttt{heterogeneous\_dominates\_uniform} & \texttt{Batch.lean} & Pointwise \& strict dominance of $\rho_j$ over $\rho_{\max}$ \\
+7 & \texttt{online\_shiftsafe\_egai\_fdr} & \texttt{Online.lean} & Anytime online $\mathrm{FDR}(\tau) \le \alpha$ under shift $\rho_t$ \\
+8 & \texttt{online\_shiftsafe\_egai\_mfdr} & \texttt{Online.lean} & Anytime online $\mathrm{mFDR}(\tau) \le \alpha$ with $+\alpha$ reward \\
+9 & \texttt{online\_zero\_alpha\_death} & \texttt{Online.lean} & $W_t > 0$ forever, exact telescoping \& regeneration \\
+10 & \texttt{tree\_filtration\_tower\_validity} & \texttt{Online.lean} & End-to-end soundness on adaptive \texttt{OnlineTree K} \\
+\bottomrule
+\end{tabular}
+\caption{All 10 comparator declarations in \texttt{ShiftSafeFDR} (\texttt{Challenge.lean} / \texttt{comparator.json}).}
+\label{tab:decls}
+\end{table}
+
+\section{Summary of Synthetic Benchmarks and Verification}
+
+Standalone pure-Python verification in \texttt{deliverable/\allowbreak test\_shiftsafe\_fdr.py} (6 exact \texttt{Fraction} test groups including 14 adversarial mutations) passes 100\%. Table~\ref{tab:bench} summarizes reproducible synthetic simulations from \texttt{deliverable/\allowbreak benchmark\_shiftsafe.py} (\texttt{seed = 20261213}, target $\alpha = 0.10$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Synthetic Benchmark ($\alpha = 0.10$) & Trials & Empirical FDR/mFDR & Power \\
+\midrule
+A: Multi-hospital uniform worst-case ($\rho_{\max}=2.5$) & 5,000 & 0.00000 & 0.63\% \\
+A: Multi-hospital heterogeneous \texttt{ShiftSafe-eBH} & 5,000 & 0.02864 & 95.02\% \\
+B: Unknown $\rho_{\mathrm{true}}=2.0$, adaptive UCB ($\delta=0.02$) & 3,000 & 0.00000 & 56.47\% \\
+C: Online \texttt{ShiftSafe-e-GAI-FDR} (stopping time $\tau$) & 3,000 & 0.00000 & 85.40\% \\
+C: Online \texttt{ShiftSafe-e-GAI-mFDR} ($+\alpha$ reward) & 3,000 & 0.02644 & 81.39\% \\
+\bottomrule
+\end{tabular}
+\caption{Reproducible synthetic verification (\texttt{deliverable/\allowbreak benchmark\_summary.json}). All data are synthetic simulations; no human clinical efficacy is claimed.}
+\label{tab:bench}
+\end{table}
+
+\end{document}
